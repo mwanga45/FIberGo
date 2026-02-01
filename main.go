@@ -151,8 +151,8 @@ import (
 
 		return  c.Status(fiber.StatusOK).JSON(fiber.Map{
 			"name": name,
-			"id":id,
-		})
+			"id":id,    
+		}) 
 	})
 
 
