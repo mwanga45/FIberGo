@@ -4,4 +4,5 @@ package main
 type  User struct{
 	ID uint `json:"userid" gorm:"primary key"`
 	Username string  `json:"username"`
+	Password string `json:"-"`
 }
