@@ -145,15 +145,15 @@ import (
 
 	// ParserInt
 
-	app.Get("/:username/:id", func (c *fiber.Ctx)error  {
-		name := c.Params("username")
-		id,_ := strconv.Atoi(c.Params("id"))
+	// app.Get("/:username/:id", func (c *fiber.Ctx)error  {
+	// 	name := c.Params("username")
+	// 	id,_ := strconv.Atoi(c.Params("id"))
 
-		return  c.Status(fiber.StatusOK).JSON(fiber.Map{
-			"name": name,
-			"id":id,    
-		}) 
-	})
+	// 	return  c.Status(fiber.StatusOK).JSON(fiber.Map{
+	// 		"name": name,
+	// 		"id":id,    
+	// 	}) 
+	// })
 
 
 
