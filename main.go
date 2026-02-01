@@ -3,7 +3,7 @@ package main
 import (
 
 	"log"
-	"strconv"
+
 
 
 	"github.com/gofiber/fiber/v2"
@@ -155,8 +155,11 @@ import (
 	// 	}) 
 	// })
 
+// Data base initialization 
+
+db:= InitilizedDB()
 
 
-
+Authentication(app.Group("/auth"), db)
 	return  app
  }
