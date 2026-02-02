@@ -159,7 +159,7 @@ import (
 
 db:= InitilizedDB()
 
-
+// create Grouped Auth middleware
 Authentication(app.Group("/auth"), db)
 	return  app
  }
