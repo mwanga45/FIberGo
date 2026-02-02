@@ -49,6 +49,17 @@ func Authentication(route fiber.Router, db *gorm.DB) {
 
 	})
 	route.Post("/login", func(c *fiber.Ctx) error {
-		return c.SendString("successfuly  login")
+		req := new(User)
+
+		if err := c.BodyParser(req); err != nil{
+			return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+				"error":"Bad Request",
+			})
+		}
+		if req.Username == "" || req.Password == ""{
+			return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+				"error":"username and password both required",
+			})
+		}
 	})
 }
