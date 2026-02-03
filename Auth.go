@@ -61,5 +61,33 @@ func Authentication(route fiber.Router, db *gorm.DB) {
 				"error":"username and password both required",
 			})
 		}
+		var user User
+		db.Where("username = ?", req.Username).First(user)
+		
+		if user.ID == 0{
+			return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+				"error":"User is not found",
+			})
+		}
+
+		if err := bcrypt.CompareHashAndPassword([]byte(user.Password), []byte(req.Password));err != nil{
+			return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+				"error": "Incorrect username or password",
+			})
+		}
+		token,err := GenerateToken(req)
+
+		if err != nil{
+			return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
+				"error":err.Error(),
+			})
+		}
+
+		
+		
+		return  c.Status(fiber.StatusOK).JSON(fiber.Map{
+			"successfuly":"successfuly login",
+			"token":token,
+		})
 	})
 }
