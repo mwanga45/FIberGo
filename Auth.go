@@ -62,7 +62,7 @@ func Authentication(route fiber.Router, db *gorm.DB) {
 			})
 		}
 		var user User
-		db.Where("username = ?", req.Username).First(user)
+		db.Where("username = ?", req.Username).First(&user)
 		
 		if user.ID == 0{
 			return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
